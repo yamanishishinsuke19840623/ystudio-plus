@@ -1,9 +1,7 @@
 name: かんもんノート リール(記事取得・動画生成・Instagram投稿)
 
+# 2026-12-14 山西指示で停止中。再開時は schedule / push トリガーと job の if: false を戻す。
 on:
-  schedule:
-    # 毎週月曜 06:00 JST (日曜 21:00 UTC)
-    - cron: "0 21 * * 0"
   workflow_dispatch:
     inputs:
       publish:
@@ -14,12 +12,6 @@ on:
         description: "作るリール(カテゴリのスラッグ:本数 をカンマ区切り。new=新着全カテゴリ)"
         type: string
         default: "gourmet:3"
-  # 取得・生成スクリプト/このワークフローを変更したら、そのブランチで作り直す(投稿はしない)
-  push:
-    paths:
-      - "tools/kanmon-reel/**"
-      - ".github/workflows/kanmon-reel-data.yml"
-      - "kanmon-reel.html"
 
 concurrency:
   group: kanmon-reel-${{ github.ref }}
@@ -27,6 +19,7 @@ concurrency:
 
 jobs:
   reel:
+    if: false
     runs-on: ubuntu-latest
     permissions:
       contents: write
