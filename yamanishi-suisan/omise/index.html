@@ -33,12 +33,12 @@ a{color:inherit}
 .shot{position:absolute;inset:0;opacity:0;will-change:transform,opacity,filter}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,26,24,.35) 0%,rgba(27,26,24,0) 30%,rgba(27,26,24,0) 55%,rgba(27,26,24,.7) 100%)}
-#s-umi img{object-position:30% 50%}
+#s-umi img{object-position:50% 60%}
 #s-gaikan{transform-origin:72% 50%}
 #s-kanban{transform-origin:79% 62%}
 #s-kojo{transform-origin:72% 62%}
 #s-temoto img{object-position:60% 50%}
-@media (max-aspect-ratio:3/4){#s-umi img{object-position:40% 50%}#s-temoto img{object-position:42% 50%}#s-kanban img{object-position:62% 50%}}
+@media (max-aspect-ratio:3/4){#s-umi img{object-position:30% 60%}#s-temoto img{object-position:42% 50%}#s-kanban img{object-position:62% 50%}}
 
 /* 字幕（参考リールの上部テロップに当たる、サイト内の語り） */
 .cap{position:absolute;left:clamp(18px,5vw,72px);bottom:clamp(64px,12vh,120px);max-width:min(620px,88vw);opacity:0;will-change:transform,opacity}
@@ -114,7 +114,7 @@ a{color:inherit}
 <section id="tour" aria-label="山西水産をスクロールで案内">
   <div class="stage" id="stage">
     <!-- 1 海：パン＋ゆっくりドリーイン -->
-    <div class="shot" id="s-umi"><img src="img/umi.jpg" alt="海を背に立つ4代目 山西伸典"></div>
+    <div class="shot" id="s-umi"><img src="img/umi.jpg" alt="砂浜と海"></div>
     <!-- 2 外観：ドリーイン（建物へ歩いて近づく） -->
     <div class="shot" id="s-gaikan"><img src="img/gaikan.jpg" alt="山西水産の工場の外観と看板"></div>
     <!-- 3 木の看板：ラックフォーカス → 扉の暗がりへプッシュイン（暖簾をくぐる代わり） -->
@@ -125,7 +125,7 @@ a{color:inherit}
     <div class="shot" id="s-temoto"><img src="img/temoto.jpg" alt="ふぐを捌く手元"></div>
 
     <div class="cap" id="c1"><span class="k">明治12年（1879年）創業</span><h2 class="fude">ふくと生きて、<br>百四十七年。<span class="seal">山西水産</span></h2><p>下関のふく屋、山西水産へようこそ。<br>スクロールで、お店の中をご案内します。</p></div>
-    <div class="cap" id="c2"><span class="k">ここが、山西水産</span><h2 class="fude">顔の見える、<br>ふく屋です。</h2><p>商品一覧より先に、つくっている場所を見てください。</p></div>
+    <div class="cap" id="c2"><span class="k">ここが、山西水産</span><h2 class="fude">顔の見える、<br>ふく屋です。</h2><p>商品一覧より先に、<br>つくっている場所を見てください。</p></div>
     <div class="cap" id="c3"><span class="k">看板をくぐって</span><h2 class="fude">では、<br>中へどうぞ。</h2></div>
     <div class="cap" id="c4"><span class="k">自社のふぐ処理工場</span><h2 class="fude">市場から、<br>まっすぐここへ。</h2><p>南風泊市場から直接買い付けたふくを、ふぐ処理施設として許可を受けた自社工場で処理しています。</p></div>
     <div class="cap" id="c5"><span class="k">147年の職人技</span><h2 class="fude">一匹ずつ、<br>この手で。</h2></div>
