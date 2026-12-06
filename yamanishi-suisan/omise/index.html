@@ -31,14 +31,14 @@ a{color:inherit}
 #tour{position:relative;height:1100vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--sumi)}
 .shot{position:absolute;inset:0;opacity:0;will-change:transform,opacity,filter}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot img,.shot picture{width:100%;height:100%;object-fit:cover;display:block}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,26,24,.35) 0%,rgba(27,26,24,0) 30%,rgba(27,26,24,0) 55%,rgba(27,26,24,.7) 100%)}
 #s-umi img{object-position:50% 60%}
 #s-gaikan{transform-origin:72% 50%}
 #s-kanban{transform-origin:79% 62%}
 #s-kojo{transform-origin:72% 62%}
 #s-temoto img{object-position:60% 50%}
-@media (max-aspect-ratio:3/4){#s-umi img{object-position:30% 60%}#s-temoto img{object-position:42% 50%}#s-kanban img{object-position:62% 50%}}
+@media (max-aspect-ratio:3/4){#s-umi img{object-position:30% 60%}#s-temoto img{object-position:50% 35%}#s-kanban img{object-position:62% 50%}}
 
 /* 字幕（参考リールの上部テロップに当たる、サイト内の語り） */
 .cap{position:absolute;left:clamp(18px,5vw,72px);bottom:clamp(64px,12vh,120px);max-width:min(620px,88vw);opacity:0;will-change:transform,opacity}
@@ -56,6 +56,7 @@ a{color:inherit}
 .shelf-line{position:absolute;left:4vw;right:4vw;bottom:15vh;height:3px;background:var(--sumi);opacity:.85}
 .shelf-head{position:absolute;top:clamp(64px,10vh,100px);left:0;right:0;text-align:center;color:var(--sumi)}
 .shelf-head h2{font-size:clamp(26px,4.4vw,52px)}
+.shelf-line{bottom:15vh}@media (max-width:899px){.shelf-line{bottom:6vh}.shelf-head{top:64px}}
 .shelf-head p{font-size:13px;font-weight:700;letter-spacing:.18em;margin-top:6px;color:var(--shu)}
 .prod{position:absolute;left:50%;top:50%;width:min(58vw,420px);margin-left:calc(min(58vw,420px) / -2);margin-top:calc(min(58vw,420px) * -.5);will-change:transform,opacity,filter;opacity:0}
 .prod .ph{aspect-ratio:1;border:3px solid var(--sumi);box-shadow:8px 8px 0 var(--sumi);background:#fff;overflow:hidden}
@@ -90,6 +91,27 @@ a{color:inherit}
 .foot .big{font-family:"Yuji Syuku",serif;font-size:clamp(48px,10vw,120px);line-height:1;margin:40px 0 8px}
 .foot nav a{margin:0 .6em}
 
+/* 筆文字が1文字ずつ、墨がにじむように出る */
+.cap h2 .ch{display:inline-block;will-change:opacity,filter,transform}
+#c1 h2 .ch{animation:ink 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.35s + var(--i) * .07s)}
+#c1 .k,#c1 p,#c1 .seal{animation:fadeup .9s ease both;animation-delay:1.4s}
+@keyframes ink{from{opacity:0;filter:blur(10px);transform:translateY(.25em) scale(1.15)}to{opacity:1;filter:none;transform:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* 章の目次（PC）：今どこを歩いているか */
+.chap{position:fixed;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;transition:opacity .4s}
+.chap a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--kinari);opacity:.55;transition:opacity .3s,color .3s}
+.chap a i{display:block;width:10px;height:10px;border:2px solid currentColor;border-radius:50%;transition:background .3s,transform .3s}
+.chap a.on{opacity:1}
+.chap a.on i{background:var(--shu);border-color:var(--shu);transform:scale(1.3)}
+.chap.light a{color:var(--sumi)}
+@media (max-width:899px){.chap{display:none}}
+
+/* 商品を手前に止めたとき、そのまま見に行けるボタン */
+.ptxt .go{display:inline-block;margin-top:12px;font-size:13px;font-weight:900;text-decoration:none;background:var(--shu);color:#fff;padding:9px 16px;border:2px solid var(--sumi);box-shadow:4px 4px 0 var(--sumi)}
+.ptxt .cnt{font-size:12px;font-weight:900;letter-spacing:.2em;margin-bottom:6px}
+.ptxt .cnt b{color:var(--shu);font-size:18px}
+
 /* 動きを控える設定の人には、写真を静かに並べるだけ */
 @media (prefers-reduced-motion:reduce){
   #tour{height:auto}
@@ -110,6 +132,7 @@ a{color:inherit}
   <a class="buy" href="#buy">ご注文はこちら</a>
 </header>
 
+<nav class="chap" id="chap" aria-label="章"><a href="#" data-p="0"><span>海</span><i></i></a><a href="#" data-p=".2"><span>外観</span><i></i></a><a href="#" data-p=".36"><span>看板</span><i></i></a><a href="#" data-p=".55"><span>仕事場</span><i></i></a><a href="#" data-p=".8"><span>品々</span><i></i></a><a href="#buy" data-p="buy"><span>ご注文</span><i></i></a></nav>
 <main id="top">
 <section id="tour" aria-label="山西水産をスクロールで案内">
   <div class="stage" id="stage">
@@ -122,7 +145,7 @@ a{color:inherit}
     <!-- 4 工場の中：ドリーイン -->
     <div class="shot" id="s-kojo"><img src="img/kojo.jpg" alt="山西水産の加工場の中"></div>
     <!-- 5 手元：マッチカット -->
-    <div class="shot" id="s-temoto"><img src="img/temoto.jpg" alt="ふぐを捌く手元"></div>
+    <div class="shot" id="s-temoto"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/fuku-tate.jpg"><img src="img/temoto.jpg" alt="ふぐを扱う手元"></picture></div>
 
     <div class="cap" id="c1"><span class="k">明治12年（1879年）創業</span><h2 class="fude">ふくと生きて、<br>百四十七年。<span class="seal">山西水産</span></h2><p>下関のふく屋、山西水産へようこそ。<br>スクロールで、お店の中をご案内します。</p></div>
     <div class="cap" id="c2"><span class="k">ここが、山西水産</span><h2 class="fude">顔の見える、<br>ふく屋です。</h2><p>商品一覧より先に、<br>つくっている場所を見てください。</p></div>
@@ -172,22 +195,39 @@ const P=[
 ];
 const stage=document.getElementById('stage'),box=document.getElementById('prods');
 P.forEach((p,i)=>{
-  stage.insertAdjacentHTML('beforeend',`<div class="prod" id="pd${i}"><div class="ph"><img src="img/${p.img}" alt="${p.nm}"></div></div><div class="ptxt" id="pt${i}"><div class="tg">${p.tg}</div><h3>${p.nm}</h3><p>${p.ds}</p></div>`);
+  stage.insertAdjacentHTML('beforeend',`<div class="prod" id="pd${i}"><div class="ph"><img src="img/${p.img}" alt="${p.nm}"></div></div><div class="ptxt" id="pt${i}"><div class="cnt"><b>0${i+1}</b> / 0${P.length}</div><div class="tg">${p.tg}</div><h3>${p.nm}</h3><p>${p.ds}</p><a class="go" href="${p.url+U}" target="_blank" rel="noopener">この商品を見る →</a></div>`);
   document.getElementById('items').insertAdjacentHTML('beforeend',`<a href="${p.url+U}" target="_blank" rel="noopener"><img src="img/${p.img}" alt="${p.nm}" loading="lazy"><span>${p.nm} <i>→</i></span></a>`);
 });
 
 const $=id=>document.getElementById(id);
+/* 見出しを1文字ずつ span に分ける（落款・改行はそのまま） */
+document.querySelectorAll('.cap h2').forEach(h=>{let k=0;
+  [...h.childNodes].forEach(nd=>{if(nd.nodeType===3){const fr=document.createDocumentFragment();
+    [...nd.textContent].forEach(c=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c;sp.style.setProperty('--i',k++);fr.appendChild(sp)});nd.replaceWith(fr)}});
+  h._chs=[...h.querySelectorAll('.ch')];});
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const seg=(p,a,b)=>clamp((p-a)/(b-a));          // p が a→b の間で 0→1
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; // 加減速
 const io=(p,a,b,c,d)=>Math.min(seg(p,a,b),1-seg(p,c,d)); // a→bで出て c→dで消える
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+/* 見出しのインク：k=0→1 で1文字ずつにじみ出る */
+function ink(cap,k){const chs=$(cap).querySelector('h2')._chs,n=chs.length;
+  chs.forEach((c,i)=>{const t=clamp((k-i/n*.55)/.45);c.style.opacity=t;c.style.filter=t<1?`blur(${(1-t)*8}px)`:'none';c.style.transform=t<1?`translateY(${(1-t)*.25}em)`:'none'})}
 function set(el,o,tf,f){el.style.opacity=o;if(tf!==undefined)el.style.transform=tf;if(f!==undefined)el.style.filter=f}
 
+/* PC（マウス）はスクロール位置を少し遅れて追う＝カメラの慣性。指の操作（タッチ）は即時のまま */
+const fine=matchMedia('(pointer:fine)').matches;let cur=null;
+function target(){const r=$('tour').getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))}
 function render(){
-  const tour=$('tour'),r=tour.getBoundingClientRect(),vh=innerHeight,vw=innerWidth;
-  const p=clamp(-r.top/(r.height-vh));
+  const tour=$('tour'),vh=innerHeight,vw=innerWidth,tg=target();
+  if(cur===null||!fine||reduce)cur=tg;else cur+= (tg-cur)*.14;
+  const p=cur;
+  /* 章の目次 */
+  const marks=[0,.13,.28,.46,.73];let on=marks.reduce((a,m,i)=>p>=m-.001?i:a,0);
+  const after=$('buy').getBoundingClientRect().top<vh*.5;if(after)on=5;
+  document.querySelectorAll('#chap a').forEach((a,i)=>a.classList.toggle('on',i===on));
+  $('chap').classList.toggle('light',(p>.75&&!after)||after);
   const all=clamp(scrollY/(document.documentElement.scrollHeight-vh));
   $('prog').style.width=(all*100)+'%';
   $('hint').style.opacity=1-seg(p,0,.03);
@@ -201,44 +241,49 @@ function render(){
   /* 2 外観（.12〜.32）：ドリーイン ― 建物へ歩いて近づく */
   const b=ease(seg(p,.13,.32));
   set($('s-gaikan'),io(p,.12,.17,.28,.32),`scale(${1+b*1.6})`,`blur(${seg(p,.27,.32)*6}px)`);
-  set($('c2'),io(p,.17,.2,.25,.28),`translateY(${(1-seg(p,.17,.21))*30}px)`);
+  set($('c2'),io(p,.17,.2,.25,.28),`translateY(${(1-seg(p,.17,.21))*30}px)`);ink('c2',seg(p,.165,.205));
 
   /* 3 看板（.28〜.50）：ラックフォーカス（ぼけ→くっきり）→ 扉の暗がりへプッシュイン */
   const c=seg(p,.28,.34),d=ease(seg(p,.38,.5));
   set($('s-kanban'),io(p,.28,.32,.47,.5),`scale(${1.05+d*5})`,`blur(${(1-c)*10}px) brightness(${1-d*.75})`);
-  set($('c3'),io(p,.33,.36,.4,.43),`translateY(${(1-seg(p,.33,.37))*30}px)`);
+  set($('c3'),io(p,.33,.36,.4,.43),`translateY(${(1-seg(p,.33,.37))*30}px)`);ink('c3',seg(p,.325,.365));
 
   /* 4 工場の中（.46〜.66）：暗がりから明るくなり、ドリーイン */
   const e=seg(p,.46,.66);
   set($('s-kojo'),io(p,.46,.51,.62,.66),`scale(${1.25-seg(p,.46,.52)*.25+e*.35})`,`brightness(${.3+seg(p,.46,.52)*.7})`);
-  set($('c4'),io(p,.51,.54,.59,.62),`translateY(${(1-seg(p,.51,.55))*30}px)`);
+  set($('c4'),io(p,.51,.54,.59,.62),`translateY(${(1-seg(p,.51,.55))*30}px)`);ink('c4',seg(p,.505,.545));
 
   /* 5 手元（.62〜.76）：マッチカット ― 工場の作業台から、同じ台の上の手元へ */
   set($('s-temoto'),io(p,.62,.64,.72,.76),`scale(${1.12-seg(p,.62,.76)*.12})`);
-  set($('c5'),io(p,.64,.66,.7,.73),`translateY(${(1-seg(p,.64,.67))*30}px)`);
+  set($('c5'),io(p,.64,.66,.7,.73),`translateY(${(1-seg(p,.64,.67))*30}px)`);ink('c5',seg(p,.635,.665));
 
   /* 6 棚（.73〜1）：商品が1つずつ、ぼけから浮かび上がって手前に止まり、棚へ並ぶ */
   set($('s-shelf'),seg(p,.73,.77));
   const n=P.length,start=.77,span=(1-start)/n;
-  const card=Math.min(vw*.58,420,vh*.4),lift=-vh*.07,slotW=Math.min(vw*.18,190),sc=slotW*.86/card;
+  const mob=vw<900,shelfY=mob?.94:.85,card=mob?Math.min(vw*.5,vh*.3):Math.min(vw*.58,420,vh*.4),lift=mob?-vh*.11:-vh*.07,slotW=Math.min(vw*.18,190),sc=slotW*.86/card;
   const centerX=vw>=900?-150:0;
   P.forEach((_,i)=>{
     const t0=start+i*span;
     const up=ease(seg(p,t0,t0+span*.45));            // 浮かび上がる
     const go=ease(seg(p,t0+span*.8,t0+span*1.05));   // 棚へ
     const done=i===n-1?0:go;
-    const sx=(i-(n-1)/2)*slotW, sy=vh*.85-vh*.5-card*sc*.5-6;  // 棚の線の上
+    const sx=(i-(n-1)/2)*slotW, sy=vh*shelfY-vh*.5-card*sc*.5-6;  // 棚の線の上
     const x=centerX+(sx-centerX)*done, y=(1-up)*vh*.45+lift*(1-done)+sy*done, s=(0.82+up*.18)*(1-done)+sc*done;
     const el=$('pd'+i);el.style.width=card+'px';el.style.marginLeft=(-card/2)+'px';el.style.marginTop=(-card/2)+'px';
     const pt=$('pt'+i);if(vw<900){pt.style.top=(vh/2+lift+card/2+18)+'px'}else{pt.style.top=(vh/2+lift)+'px'}
     set($('pd'+i),p<t0?0:Math.min(1,up*1.6),`translate(${x}px,${y}px) scale(${s}) rotate(${(1-up)*-4}deg)`,`blur(${(1-up)*14}px)`);
     const tx=io(p,t0+span*.3,t0+span*.45,t0+span*.72,t0+span*.85);
-    $('pt'+i).style.opacity=i===n-1?seg(p,t0+span*.3,t0+span*.45):tx;
+    const po=i===n-1?seg(p,t0+span*.3,t0+span*.45):tx;pt.style.opacity=po;pt.style.pointerEvents=po>.6?'auto':'none';
   });
 }
-let ticking=false;
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{render();ticking=false})}},{passive:true});
-addEventListener('resize',render);
+let raf=0;
+function loop(){render();raf=(fine&&!reduce&&Math.abs(target()-cur)>.0003)?requestAnimationFrame(loop):0}
+function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+addEventListener('scroll',kick,{passive:true});
+addEventListener('resize',()=>{cur=null;kick()});
+/* 目次クリックで、その場面までスクロール */
+document.querySelectorAll('#chap a').forEach(a=>a.addEventListener('click',e=>{const v=a.dataset.p;if(v==='buy')return;e.preventDefault();
+  const t=$('tour');scrollTo({top:t.offsetTop+(t.offsetHeight-innerHeight)*+v+2,behavior:'smooth'})}));
 render();
 </script>
 </body>
