@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ふく屋へ、ようこそ｜山西水産</title>
+<meta name="description" content="明治12年創業、下関のふく屋 山西水産。海から工場へ、スクロールでお店の中をご案内します。">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--kinari:#f4efe4;--sumi:#1b1a18;--shu:#e0442a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sumi)}
+body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;color:var(--kinari);background:var(--sumi);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.fude{font-family:"Yuji Syuku",serif;-webkit-text-stroke:.03em currentColor;paint-order:stroke fill;font-weight:400}
+
+/* ===== ヘッダー（参考リールのサイト同様、上に細く常駐） ===== */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(14px,3vw,32px);background:linear-gradient(var(--sumi),rgba(27,26,24,0));pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.bar .brand img{width:34px;height:34px;border-radius:50%;border:2px solid var(--kinari);object-fit:cover}
+.bar .brand b{font-family:"Yuji Syuku",serif;font-size:20px;letter-spacing:.06em}
+.bar .buy{font-size:13px;font-weight:700;text-decoration:none;background:var(--shu);color:#fff;padding:8px 14px;border:2px solid var(--kinari);box-shadow:3px 3px 0 var(--kinari)}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--shu);z-index:60;width:0}
+
+/* ===== 1本の長い「撮影ステージ」：スクロール＝カメラの移動 ===== */
+#tour{position:relative;height:1100vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--sumi)}
+.shot{position:absolute;inset:0;opacity:0;will-change:transform,opacity,filter}
+.shot img,.shot picture{width:100%;height:100%;object-fit:cover;display:block}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,26,24,.35) 0%,rgba(27,26,24,0) 30%,rgba(27,26,24,0) 55%,rgba(27,26,24,.7) 100%)}
+#s-umi img{object-position:50% 60%}
+#s-gaikan{transform-origin:72% 50%}
+#s-kanban{transform-origin:79% 62%}
+#s-kojo{transform-origin:72% 62%}
+#s-temoto img{object-position:60% 50%}
+@media (max-aspect-ratio:3/4){#s-umi img{object-position:30% 60%}#s-temoto img{object-position:50% 35%}#s-kanban img{object-position:62% 50%}}
+
+/* 字幕（参考リールの上部テロップに当たる、サイト内の語り） */
+.cap{position:absolute;left:clamp(18px,5vw,72px);bottom:clamp(64px,12vh,120px);max-width:min(620px,88vw);opacity:0;will-change:transform,opacity}
+.cap .k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2em;background:var(--kinari);color:var(--sumi);padding:3px 8px;margin-bottom:14px;border:2px solid var(--sumi)}
+.cap h2{font-size:clamp(34px,6.4vw,76px);line-height:1.18;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.cap p{margin-top:14px;font-size:clamp(14px,1.6vw,17px);line-height:1.9;text-shadow:0 1px 10px rgba(0,0,0,.6);font-weight:700}
+.cap .seal{display:inline-block;margin-left:.3em;vertical-align:.35em;font-family:"Yuji Syuku",serif;font-size:.26em;color:#fff;background:var(--shu);padding:.35em .25em;writing-mode:vertical-rl;letter-spacing:.1em;border-radius:3px}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:12px;letter-spacing:.25em;opacity:.85}
+.hint::after{content:"";display:block;width:2px;height:28px;background:var(--kinari);margin:8px auto 0;animation:drip 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ===== 商品が1つずつ浮かび上がる場面 ===== */
+#s-shelf{background:var(--kinari);opacity:0}
+#s-shelf::after{display:none}
+.shelf-line{position:absolute;left:4vw;right:4vw;bottom:15vh;height:3px;background:var(--sumi);opacity:.85}
+.shelf-head{position:absolute;top:clamp(64px,10vh,100px);left:0;right:0;text-align:center;color:var(--sumi)}
+.shelf-head h2{font-size:clamp(26px,4.4vw,52px)}
+.shelf-line{bottom:15vh}@media (max-width:899px){.shelf-line{bottom:6vh}.shelf-head{top:64px}}
+.shelf-head p{font-size:13px;font-weight:700;letter-spacing:.18em;margin-top:6px;color:var(--shu)}
+.prod{position:absolute;left:50%;top:50%;width:min(58vw,420px);margin-left:calc(min(58vw,420px) / -2);margin-top:calc(min(58vw,420px) * -.5);will-change:transform,opacity,filter;opacity:0}
+.prod .ph{aspect-ratio:1;border:3px solid var(--sumi);box-shadow:8px 8px 0 var(--sumi);background:#fff;overflow:hidden}
+.prod .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ptxt{position:absolute;left:50%;top:calc(50% + min(58vw,420px) * .5 + 22px);width:min(88vw,560px);transform:translateX(-50%);text-align:center;color:var(--sumi);opacity:0}
+.ptxt .tg{font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--shu)}
+.ptxt h3{font-size:clamp(24px,3.4vw,36px);margin:4px 0 6px}
+.ptxt p{font-size:14px;line-height:1.7;font-weight:700}
+@media (min-width:900px){
+  .prod{margin-left:calc(min(58vw,420px) * -.5 - 150px)}
+  .ptxt{left:calc(50% + 230px);top:50%;transform:translate(0,-50%);width:330px;text-align:left}
+}
+
+/* ===== ステージのあと：世界観のまま、一文へ ===== */
+.after{background:var(--kinari);color:var(--sumi);padding:clamp(80px,14vh,140px) clamp(18px,6vw,80px) 60px}
+.line{max-width:980px;margin:0 auto;text-align:center}
+.line h2{font-size:clamp(34px,6vw,72px);line-height:1.3}
+.line h2 em{font-style:normal;color:var(--shu)}
+.line p{margin:28px auto 0;max-width:640px;font-size:16px;line-height:2;font-weight:700}
+.items{max-width:1080px;margin:70px auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.items a{display:block;text-decoration:none;border:3px solid var(--sumi);background:#fff;box-shadow:5px 5px 0 var(--sumi);transition:transform .2s,box-shadow .2s}
+.items a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shu)}
+.items img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-bottom:3px solid var(--sumi)}
+.items span{display:block;padding:10px 12px;font-weight:900;font-size:15px}
+.items span i{font-style:normal;color:var(--shu)}
+.shops{max-width:760px;margin:70px auto 0}
+.shops a{display:flex;justify-content:space-between;align-items:center;padding:18px 6px;border-top:3px solid var(--sumi);text-decoration:none;font-weight:900;font-size:clamp(18px,2.4vw,24px);background:linear-gradient(var(--shu),var(--shu)) no-repeat left/0 100%;transition:background-size .35s,color .35s}
+.shops a:last-child{border-bottom:3px solid var(--sumi)}
+.shops a small{font-size:12px;font-weight:700;letter-spacing:.1em}
+.shops a:hover{background-size:100% 100%;color:#fff}
+.foot{max-width:760px;margin:46px auto 0;text-align:center;font-size:14px;line-height:2;font-weight:700}
+.foot .big{font-family:"Yuji Syuku",serif;font-size:clamp(48px,10vw,120px);line-height:1;margin:40px 0 8px}
+.foot nav a{margin:0 .6em}
+
+/* 筆文字が1文字ずつ、墨がにじむように出る */
+.cap h2 .ch{display:inline-block;will-change:opacity,filter,transform}
+#c1 h2 .ch{animation:ink 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.35s + var(--i) * .07s)}
+#c1 .k,#c1 p,#c1 .seal{animation:fadeup .9s ease both;animation-delay:1.4s}
+@keyframes ink{from{opacity:0;filter:blur(10px);transform:translateY(.25em) scale(1.15)}to{opacity:1;filter:none;transform:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* 章の目次（PC）：今どこを歩いているか */
+.chap{position:fixed;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;transition:opacity .4s}
+.chap a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--kinari);opacity:.55;transition:opacity .3s,color .3s}
+.chap a i{display:block;width:10px;height:10px;border:2px solid currentColor;border-radius:50%;transition:background .3s,transform .3s}
+.chap a.on{opacity:1}
+.chap a.on i{background:var(--shu);border-color:var(--shu);transform:scale(1.3)}
+.chap.light a{color:var(--sumi)}
+@media (max-width:899px){.chap{display:none}}
+
+/* 商品を手前に止めたとき、そのまま見に行けるボタン */
+.ptxt .go{display:inline-block;margin-top:12px;font-size:13px;font-weight:900;text-decoration:none;background:var(--shu);color:#fff;padding:9px 16px;border:2px solid var(--sumi);box-shadow:4px 4px 0 var(--sumi)}
+.ptxt .cnt{font-size:12px;font-weight:900;letter-spacing:.2em;margin-bottom:6px}
+.ptxt .cnt b{color:var(--shu);font-size:18px}
+
+/* 動きを控える設定の人には、写真を静かに並べるだけ */
+@media (prefers-reduced-motion:reduce){
+  #tour{height:auto}
+  .stage{position:relative;height:auto;overflow:visible}
+  .shot,.cap,#s-shelf{position:relative;opacity:1!important;transform:none!important;filter:none!important}
+  .shot{height:80vh}
+  .cap{position:absolute;opacity:1!important}
+  #s-shelf{height:auto;padding:120px 16px 60px;display:grid;gap:40px}
+  .shelf-head,.prod,.ptxt{position:relative;inset:auto;margin:0 auto;opacity:1!important;transform:none!important;filter:none!important;top:auto;left:auto}
+  .shelf-line,.hint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="bar">
+  <a class="brand" href="#top"><img src="img/logo.jpg" alt="山西水産のロゴ"><b>山西水産</b></a>
+  <a class="buy" href="#buy">ご注文はこちら</a>
+</header>
+
+<nav class="chap" id="chap" aria-label="章"><a href="#" data-p="0"><span>海</span><i></i></a><a href="#" data-p=".2"><span>外観</span><i></i></a><a href="#" data-p=".36"><span>看板</span><i></i></a><a href="#" data-p=".55"><span>仕事場</span><i></i></a><a href="#" data-p=".8"><span>品々</span><i></i></a><a href="#buy" data-p="buy"><span>ご注文</span><i></i></a></nav>
+<main id="top">
+<section id="tour" aria-label="山西水産をスクロールで案内">
+  <div class="stage" id="stage">
+    <!-- 1 海：パン＋ゆっくりドリーイン -->
+    <div class="shot" id="s-umi"><img src="img/umi.jpg" alt="砂浜と海"></div>
+    <!-- 2 外観：ドリーイン（建物へ歩いて近づく） -->
+    <div class="shot" id="s-gaikan"><img src="img/gaikan.jpg" alt="山西水産の工場の外観と看板"></div>
+    <!-- 3 木の看板：ラックフォーカス → 扉の暗がりへプッシュイン（暖簾をくぐる代わり） -->
+    <div class="shot" id="s-kanban"><img src="img/kanban.jpg" alt="入口の木の看板「山西水産株式会社」"></div>
+    <!-- 4 工場の中：ドリーイン -->
+    <div class="shot" id="s-kojo"><img src="img/kojo.jpg" alt="山西水産の加工場の中"></div>
+    <!-- 5 手元：マッチカット -->
+    <div class="shot" id="s-temoto"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/fuku-tate.jpg"><img src="img/temoto.jpg" alt="ふぐを扱う手元"></picture></div>
+
+    <div class="cap" id="c1"><span class="k">明治12年（1879年）創業</span><h2 class="fude">ふくと生きて、<br>百四十七年。<span class="seal">山西水産</span></h2><p>下関のふく屋、山西水産へようこそ。<br>スクロールで、お店の中をご案内します。</p></div>
+    <div class="cap" id="c2"><span class="k">ここが、山西水産</span><h2 class="fude">顔の見える、<br>ふく屋です。</h2><p>商品一覧より先に、<br>つくっている場所を見てください。</p></div>
+    <div class="cap" id="c3"><span class="k">看板をくぐって</span><h2 class="fude">では、<br>中へどうぞ。</h2></div>
+    <div class="cap" id="c4"><span class="k">自社のふぐ処理工場</span><h2 class="fude">市場から、<br>まっすぐここへ。</h2><p>南風泊市場から直接買い付けたふくを、ふぐ処理施設として許可を受けた自社工場で処理しています。</p></div>
+    <div class="cap" id="c5"><span class="k">147年の職人技</span><h2 class="fude">一匹ずつ、<br>この手で。</h2></div>
+
+    <!-- 6 棚：商品が1つずつ浮かび上がり、棚に並んでいく -->
+    <div class="shot" id="s-shelf">
+      <div class="shelf-head"><h2 class="fude">そして、あなたの食卓へ。</h2><p>山西水産の品々</p></div>
+      <div class="shelf-line"></div>
+    </div>
+    <div id="prods"></div>
+    <div class="hint" id="hint">SCROLL</div>
+  </div>
+</section>
+
+<section class="after" id="buy">
+  <div class="line">
+    <h2 class="fude">価格表の前に、<br><em>海と、人と、<br>手しごと</em>を。</h2>
+    <p>南風泊市場から直接買い付け、自社工場で一匹ずつ。<br>楽天市場で上位1%の優良ショップとして、全国へお届けしています。</p>
+  </div>
+  <div class="items" id="items"></div>
+  <div class="shops">
+    <a href="https://www.rakuten.co.jp/yamanishisuisan/" target="_blank" rel="noopener">楽天市場 <small>★ 優良ショップ 上位1% →</small></a>
+    <a href="https://store.shopping.yahoo.co.jp/yamanishisuisan/" target="_blank" rel="noopener">Yahoo!ショッピング <small>→</small></a>
+    <a href="https://yamanishi.theshop.jp/?utm_source=brand_site&utm_medium=referral&utm_campaign=oseibo2026" target="_blank" rel="noopener">BASE（自社ショップ） <small>→</small></a>
+    <a href="tel:0832580032">お電話でのご注文 <small>083-258-0032 →</small></a>
+  </div>
+  <div class="foot">
+    <div class="big">山西水産</div>
+    <nav><a href="https://www.youtube.com/@shimofugu" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/yamanishisuisan/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@fuguyayamachan" target="_blank" rel="noopener">TikTok</a><a href="https://lp.yamanisi.co.jp/" target="_blank" rel="noopener">公式サイト</a></nav>
+    <p style="margin-top:14px;font-size:12px">© 山西水産株式会社</p>
+  </div>
+</section>
+</main>
+
+<script>
+/* 商品（元LP yamanishi-suisan/index.html と同じ名前・説明・リンク。あんこう鍋は写真が粗いため高画質写真の到着まで外す） */
+const U='?utm_source=brand_site&utm_medium=referral&utm_campaign=oseibo2026';
+const P=[
+  {img:'p1.jpg',tg:'PREMIUM · とらふぐ',nm:'ふぐ刺し（薄造り）',ds:'職人の技が光る薄造り。透き通る美しさとコリコリした食感。',url:'https://yamanishi.theshop.jp/items/48364387'},
+  {img:'p2.jpg',tg:'SIGNATURE · 鍋',nm:'てっちり鍋セット',ds:'コラーゲン豊富な出汁と、ぷりぷりの身。冬の食卓に欠かせない一品。',url:'https://yamanishi.theshop.jp/items/80659147'},
+  {img:'p4.jpg',tg:'EVERYDAY · 揚げ物',nm:'ふぐの唐揚げ',ds:'ふぐの旨みを凝縮したサクジュワな一品。日常の食卓に本場の味を。',url:'https://yamanishi.theshop.jp/items/18674376'},
+  {img:'p5.jpg',tg:'LUXURY · クエ',nm:'クエ鍋セット',ds:'WEBメディア「ONE STORY」掲載。高級魚クエが自宅で気軽に。',url:'https://yamanishi.theshop.jp/items/18674343'},
+  {img:'p6.jpg',tg:'ORIGINAL · ご飯',nm:'ふぐ炊き込みご飯',ds:'朝日放送ABCの人気番組で紹介。ふぐの旨みが染み込んだ特製。',url:'https://yamanishi.theshop.jp/items/18674200'}
+];
+const stage=document.getElementById('stage'),box=document.getElementById('prods');
+P.forEach((p,i)=>{
+  stage.insertAdjacentHTML('beforeend',`<div class="prod" id="pd${i}"><div class="ph"><img src="img/${p.img}" alt="${p.nm}"></div></div><div class="ptxt" id="pt${i}"><div class="cnt"><b>0${i+1}</b> / 0${P.length}</div><div class="tg">${p.tg}</div><h3>${p.nm}</h3><p>${p.ds}</p><a class="go" href="${p.url+U}" target="_blank" rel="noopener">この商品を見る →</a></div>`);
+  document.getElementById('items').insertAdjacentHTML('beforeend',`<a href="${p.url+U}" target="_blank" rel="noopener"><img src="img/${p.img}" alt="${p.nm}" loading="lazy"><span>${p.nm} <i>→</i></span></a>`);
+});
+
+const $=id=>document.getElementById(id);
+/* 見出しを1文字ずつ span に分ける（落款・改行はそのまま） */
+document.querySelectorAll('.cap h2').forEach(h=>{let k=0;
+  [...h.childNodes].forEach(nd=>{if(nd.nodeType===3){const fr=document.createDocumentFragment();
+    [...nd.textContent].forEach(c=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c;sp.style.setProperty('--i',k++);fr.appendChild(sp)});nd.replaceWith(fr)}});
+  h._chs=[...h.querySelectorAll('.ch')];});
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(p,a,b)=>clamp((p-a)/(b-a));          // p が a→b の間で 0→1
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; // 加減速
+const io=(p,a,b,c,d)=>Math.min(seg(p,a,b),1-seg(p,c,d)); // a→bで出て c→dで消える
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* 見出しのインク：k=0→1 で1文字ずつにじみ出る */
+function ink(cap,k){const chs=$(cap).querySelector('h2')._chs,n=chs.length;
+  chs.forEach((c,i)=>{const t=clamp((k-i/n*.55)/.45);c.style.opacity=t;c.style.filter=t<1?`blur(${(1-t)*8}px)`:'none';c.style.transform=t<1?`translateY(${(1-t)*.25}em)`:'none'})}
+function set(el,o,tf,f){el.style.opacity=o;if(tf!==undefined)el.style.transform=tf;if(f!==undefined)el.style.filter=f}
+
+/* PC（マウス）はスクロール位置を少し遅れて追う＝カメラの慣性。指の操作（タッチ）は即時のまま */
+const fine=matchMedia('(pointer:fine)').matches;let cur=null;
+function target(){const r=$('tour').getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))}
+function render(){
+  const tour=$('tour'),vh=innerHeight,vw=innerWidth,tg=target();
+  if(cur===null||!fine||reduce)cur=tg;else cur+= (tg-cur)*.14;
+  const p=cur;
+  /* 章の目次 */
+  const marks=[0,.13,.28,.46,.73];let on=marks.reduce((a,m,i)=>p>=m-.001?i:a,0);
+  const after=$('buy').getBoundingClientRect().top<vh*.5;if(after)on=5;
+  document.querySelectorAll('#chap a').forEach((a,i)=>a.classList.toggle('on',i===on));
+  $('chap').classList.toggle('light',(p>.75&&!after)||after);
+  const all=clamp(scrollY/(document.documentElement.scrollHeight-vh));
+  $('prog').style.width=(all*100)+'%';
+  $('hint').style.opacity=1-seg(p,0,.03);
+  if(reduce)return;
+
+  /* 1 海（0〜.16）：パン ― 横へゆっくり流れながら少し寄る */
+  const a=seg(p,0,.16);
+  set($('s-umi'),1-seg(p,.12,.17),`translateX(${-a*4}%) scale(${1.08+a*.1})`);
+  set($('c1'),io(p,-1,0,.07,.11),`translateY(${-seg(p,.04,.11)*40}px)`);
+
+  /* 2 外観（.12〜.32）：ドリーイン ― 建物へ歩いて近づく */
+  const b=ease(seg(p,.13,.32));
+  set($('s-gaikan'),io(p,.12,.17,.28,.32),`scale(${1+b*1.6})`,`blur(${seg(p,.27,.32)*6}px)`);
+  set($('c2'),io(p,.17,.2,.25,.28),`translateY(${(1-seg(p,.17,.21))*30}px)`);ink('c2',seg(p,.165,.205));
+
+  /* 3 看板（.28〜.50）：ラックフォーカス（ぼけ→くっきり）→ 扉の暗がりへプッシュイン */
+  const c=seg(p,.28,.34),d=ease(seg(p,.38,.5));
+  set($('s-kanban'),io(p,.28,.32,.47,.5),`scale(${1.05+d*5})`,`blur(${(1-c)*10}px) brightness(${1-d*.75})`);
+  set($('c3'),io(p,.33,.36,.4,.43),`translateY(${(1-seg(p,.33,.37))*30}px)`);ink('c3',seg(p,.325,.365));
+
+  /* 4 工場の中（.46〜.66）：暗がりから明るくなり、ドリーイン */
+  const e=seg(p,.46,.66);
+  set($('s-kojo'),io(p,.46,.51,.62,.66),`scale(${1.25-seg(p,.46,.52)*.25+e*.35})`,`brightness(${.3+seg(p,.46,.52)*.7})`);
+  set($('c4'),io(p,.51,.54,.59,.62),`translateY(${(1-seg(p,.51,.55))*30}px)`);ink('c4',seg(p,.505,.545));
+
+  /* 5 手元（.62〜.76）：マッチカット ― 工場の作業台から、同じ台の上の手元へ */
+  set($('s-temoto'),io(p,.62,.64,.72,.76),`scale(${1.12-seg(p,.62,.76)*.12})`);
+  set($('c5'),io(p,.64,.66,.7,.73),`translateY(${(1-seg(p,.64,.67))*30}px)`);ink('c5',seg(p,.635,.665));
+
+  /* 6 棚（.73〜1）：商品が1つずつ、ぼけから浮かび上がって手前に止まり、棚へ並ぶ */
+  set($('s-shelf'),seg(p,.73,.77));
+  const n=P.length,start=.77,span=(1-start)/n;
+  const mob=vw<900,shelfY=mob?.94:.85,card=mob?Math.min(vw*.5,vh*.3):Math.min(vw*.58,420,vh*.4),lift=mob?-vh*.11:-vh*.07,slotW=Math.min(vw*.18,190),sc=slotW*.86/card;
+  const centerX=vw>=900?-150:0;
+  P.forEach((_,i)=>{
+    const t0=start+i*span;
+    const up=ease(seg(p,t0,t0+span*.45));            // 浮かび上がる
+    const go=ease(seg(p,t0+span*.8,t0+span*1.05));   // 棚へ
+    const done=i===n-1?0:go;
+    const sx=(i-(n-1)/2)*slotW, sy=vh*shelfY-vh*.5-card*sc*.5-6;  // 棚の線の上
+    const x=centerX+(sx-centerX)*done, y=(1-up)*vh*.45+lift*(1-done)+sy*done, s=(0.82+up*.18)*(1-done)+sc*done;
+    const el=$('pd'+i);el.style.width=card+'px';el.style.marginLeft=(-card/2)+'px';el.style.marginTop=(-card/2)+'px';
+    const pt=$('pt'+i);if(vw<900){pt.style.top=(vh/2+lift+card/2+18)+'px'}else{pt.style.top=(vh/2+lift)+'px'}
+    set($('pd'+i),p<t0?0:Math.min(1,up*1.6),`translate(${x}px,${y}px) scale(${s}) rotate(${(1-up)*-4}deg)`,`blur(${(1-up)*14}px)`);
+    const tx=io(p,t0+span*.3,t0+span*.45,t0+span*.72,t0+span*.85);
+    const po=i===n-1?seg(p,t0+span*.3,t0+span*.45):tx;pt.style.opacity=po;pt.style.pointerEvents=po>.6?'auto':'none';
+  });
+}
+let raf=0;
+function loop(){render();raf=(fine&&!reduce&&Math.abs(target()-cur)>.0003)?requestAnimationFrame(loop):0}
+function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+addEventListener('scroll',kick,{passive:true});
+addEventListener('resize',()=>{cur=null;kick()});
+/* 目次クリックで、その場面までスクロール */
+document.querySelectorAll('#chap a').forEach(a=>a.addEventListener('click',e=>{const v=a.dataset.p;if(v==='buy')return;e.preventDefault();
+  const t=$('tour');scrollTo({top:t.offsetTop+(t.offsetHeight-innerHeight)*+v+2,behavior:'smooth'})}));
+render();
+</script>
+</body>
+</html>
