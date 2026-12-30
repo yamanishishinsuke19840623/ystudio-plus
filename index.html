@@ -1604,7 +1604,7 @@ footer .related-sites__arrow{width:18px;height:18px;flex:0 0 18px;color:var(--re
     <div class="hero-typing"><span class="ttype" id="ttype"></span><span class="tcursor">|</span></div>
 <p class="hero-desc reveal">下関・山口の事業者とともに、AIによる業務改善、仕組みづくり、研修を進めます。提案だけで終わらず、現場で試して動く形にする伴走支援です。</p>
     <div class="hero-btns reveal">
-      <a href="#contact" class="btn-gold">無料相談を申し込む</a>
+      <a href="#contact" class="btn-gold" data-ui-contact>無料相談を申し込む</a>
       <a href="#results" class="btn-line">導入実績を見る</a>
     </div>
   </div>
@@ -1718,18 +1718,12 @@ footer .related-sites__arrow{width:18px;height:18px;flex:0 0 18px;color:var(--re
     <div class="sec-label reveal"><div class="sec-label-line"></div><span class="sec-label-text">Results</span></div>
     <h2 class="sec-title reveal">山西水産で<br><span class="light">実証済みの実績。</span></h2>
     <p class="sec-desc reveal">10モール+自社サイトの多店舗展開を<strong style="color:var(--gold);">1人で実現</strong>できたのは、RPA・DX・AI活用のたまもの。8年間自社で動かし続けた仕組みだけをご提供します。</p>
-    <div class="bfa-filter reveal">
-      <button class="bfa-tab active" data-filter="all">ALL</button>
-      <button class="bfa-tab" data-filter="ec">EC 管理</button>
-      <button class="bfa-tab" data-filter="kyuyo">給与</button>
-      <button class="bfa-tab" data-filter="keiri">経費・経理</button>
-    </div>
-    <div class="bfa-scroll reveal">
+    <div class="bfa-filter ui-filter reveal" role="group" aria-label="実績の絞り込み"><button type="button" class="bfa-tab active" data-filter="all" aria-pressed="true">すべて</button><button type="button" class="bfa-tab" data-filter="ec" aria-pressed="false">EC管理</button><button type="button" class="bfa-tab" data-filter="kyuyo" aria-pressed="false">給与</button><button type="button" class="bfa-tab" data-filter="keiri" aria-pressed="false">経費・経理</button></div><p class="ui-count" id="ui-results-count" role="status" aria-live="polite"></p>
+    <div class="ui-results-grid">
       <div class="bfa-card" data-cat="ec"><div class="bfa-card-head"><span class="bfa-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span class="bfa-task">10モール+自社サイト 受注自動化（1人運営）</span></div><div class="bfa-row"><div class="bfa-before">週10時間</div><div class="bfa-arr">→</div><div class="bfa-after">週1時間</div></div><div class="bfa-rate"><span>▲75</span><small>% 削減</small></div><div class="bfa-bar-wrap"><div class="bfa-bar-fill" data-pct="75"></div></div><div class="bfa-bar-after">▲75% 削減</div></div>
       <div class="bfa-card" data-cat="ec"><div class="bfa-card-head"><span class="bfa-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7" stroke-width="3"/></svg></span><span class="bfa-task">季節キーワード更新（年4回）</span></div><div class="bfa-row"><div class="bfa-before">4時間</div><div class="bfa-arr">→</div><div class="bfa-after">5分</div></div><div class="bfa-rate"><span>▲98</span><small>% 削減</small></div><div class="bfa-bar-wrap"><div class="bfa-bar-fill" data-pct="98"></div></div><div class="bfa-bar-after">▲98% 削減</div></div>
       <div class="bfa-card" data-cat="keiri"><div class="bfa-card-head"><span class="bfa-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><span class="bfa-task">経費精算（写真→自動）</span></div><div class="bfa-row"><div class="bfa-before">月4時間</div><div class="bfa-arr">→</div><div class="bfa-after">20分</div></div><div class="bfa-rate"><span>▲92</span><small>% 削減</small></div><div class="bfa-bar-wrap"><div class="bfa-bar-fill" data-pct="92"></div></div><div class="bfa-bar-after">▲92% 削減</div></div>
-    </div>
-    <div class="bfa-scroll reveal">
+
       <div class="bfa-card" data-cat="kyuyo"><div class="bfa-card-head"><span class="bfa-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/><line x1="7" y1="15" x2="7.01" y2="15" stroke-width="3"/><line x1="11" y1="15" x2="16" y2="15"/></svg></span><span class="bfa-task">給与計算・打刻集計</span></div><div class="bfa-row"><div class="bfa-before">毎月数時間</div><div class="bfa-arr">→</div><div class="bfa-after">完全ゼロ</div></div><div class="bfa-rate"><span>▲100</span><small>% 削減</small></div><div class="bfa-bar-wrap"><div class="bfa-bar-fill" data-pct="100"></div></div><div class="bfa-bar-after">▲100% 削減</div></div>
       <div class="bfa-card" data-cat="keiri"><div class="bfa-card-head"><span class="bfa-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="bfa-task">販売王↔弥生会計 経理連携</span></div><div class="bfa-row"><div class="bfa-before">月4時間</div><div class="bfa-arr">→</div><div class="bfa-after">20分</div></div><div class="bfa-rate"><span>▲92</span><small>% 削減</small></div></div>
       <div class="bfa-card" data-cat="keiri"><div class="bfa-card-head"><span class="bfa-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg></span><span class="bfa-task">支払予定表の自動転記</span></div><div class="bfa-row"><div class="bfa-before">月1時間+</div><div class="bfa-arr">→</div><div class="bfa-after">自動完了</div></div><div class="bfa-rate"><span>▲95</span><small>% 削減</small></div><div class="bfa-bar-wrap"><div class="bfa-bar-fill" data-pct="95"></div></div><div class="bfa-bar-after">▲95% 削減</div></div>
@@ -1742,7 +1736,7 @@ footer .related-sites__arrow{width:18px;height:18px;flex:0 0 18px;color:var(--re
 <!-- 講師・登壇実績 -->
 <section class="sec lecture-sec" id="lectures"><div class="container"><div class="sec-label"><div class="sec-label-line"></div><span class="sec-label-text">Lectures & Workshops</span></div><h2 class="sec-title">講師・登壇実績</h2><p class="sec-desc">AIを実際に使い、やりたいことを動く形にする実践型の講座。</p><article class="lecture-feature">
 <img src="sougyoujuku-2026.webp" width="1000" height="1000" alt="しものせき創業塾の生成AI活用セミナー開催記録" loading="lazy" decoding="async">
-<div class="lecture-detail"><p class="lecture-date"><time datetime="2026-12-15">2026年12月15日</time> ／ 講師・AI活用</p><h3>下関商工会議所「しものせき創業塾」講師</h3><p class="lecture-theme">テーマ：AIエージェント</p><p>創業を目指す方々に向けて、AIエージェントをテーマに2時間の実践型講座を実施。受講者の事業内容をもとにホームページの叩き台を作成し、定食屋のQRコード注文の仕組みもその場で試作しました。</p><ul class="lecture-points"><li>AIを実際に使いながら学ぶ</li><li>創業アイデアをホームページにする</li><li>QRコードで注文できる仕組みを試作する</li></ul><a class="lecture-link" href="training.html">AI・DX研修の詳細</a></div></article></div></section>
+<div class="lecture-detail"><p class="lecture-date"><time datetime="2026-12-15">2026年12月15日</time> ／ 講師・AI活用</p><h3>下関商工会議所「しものせき創業塾」講師</h3><p class="lecture-theme">テーマ：AIエージェント</p><p>創業を目指す方々に向けて、AIエージェントをテーマに2時間の実践型講座を実施。受講者の事業内容をもとにホームページの叩き台を作成し、定食屋のQRコード注文の仕組みもその場で試作しました。</p><ul class="lecture-points"><li>AIを実際に使いながら学ぶ</li><li>創業アイデアをホームページにする</li><li>QRコードで注文できる仕組みを試作する</li></ul><a class="lecture-link" href="training.html">AI・DX研修の詳細</a><a href="#contact" class="ui-button" data-ui-contact style="margin-left:8px">講師・研修の相談</a><div class="ui-tools"><button type="button" class="ui-button" data-ui-photo>画像を拡大</button><button type="button" class="ui-button" data-ui-copy="#lectures">実績リンクをコピー</button></div></div></article></div></section>
 <div class="divider"></div>
 <!-- PLANS -->
 <section class="sec plans-sec" id="plans">
@@ -1971,7 +1965,7 @@ footer .related-sites__arrow{width:18px;height:18px;flex:0 0 18px;color:var(--re
       <div class="check-item"><div class="check-box"><svg class="check-box-mark" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--black)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="check-txt">東京のコンサルに頼んでも「地元の事情」を分かってもらえない</div></div>
     </div>
     <!-- 進捗バー -->
-    <div class="check-progress"><div class="check-progress-fill" id="check-progress-fill"></div></div>
+    <div class="check-progress" role="progressbar" aria-label="選んだ課題の数" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div class="check-progress-fill" id="check-progress-fill"></div></div>
 
     <!-- 動的CTA -->
     <div class="check-cta-dynamic hidden" id="check-cta-dynamic">
@@ -2394,6 +2388,7 @@ footer .related-sites__arrow{width:18px;height:18px;flex:0 0 18px;color:var(--re
   <div class="container">
     <div class="sec-label reveal"><div class="sec-label-line"></div><span class="sec-label-text">FAQ</span></div>
     <h2 class="sec-title reveal" style="margin-bottom:48px;">よくある質問。</h2>
+    <div class="ui-faq-search"><label for="ui-faq-query">質問を検索</label><div class="ui-faq-row"><input id="ui-faq-query" type="search" placeholder="例：費用、講師、相談" autocomplete="off"><button type="button" class="ui-small-button" data-ui-faq-clear>クリア</button><button type="button" class="ui-small-button" data-ui-faq-collapse>すべて閉じる</button></div><p class="ui-count" id="ui-faq-count" role="status" aria-live="polite"></p><p class="ui-faq-empty" id="ui-faq-empty" hidden>該当する質問がありません。別の言葉で検索するか、お問い合わせください。</p></div>
     <div class="faq-list">
       <details class="faq-item reveal"><summary><span class="faq-q">Q.01</span><span>AIに詳しくなくても大丈夫ですか？</span><span class="faq-plus">＋</span></summary><div class="faq-body">まったく問題ありません。「ChatGPTって何？」というレベルからでも丁寧にご説明します。専門用語を使わず、現場の言葉でお伝えします。むしろAI未経験の方こそ効果を実感しやすいです。</div></details>
       <details class="faq-item reveal"><summary><span class="faq-q">Q.02</span><span>費用はどのくらいかかりますか？</span><span class="faq-plus">＋</span></summary><div class="faq-body">まずは無料相談でお気軽にご連絡ください。スポット診断5万円〜、月次顧問10万円〜です。</div></details>
@@ -2438,25 +2433,25 @@ footer .related-sites__arrow{width:18px;height:18px;flex:0 0 18px;color:var(--re
     <p class="cta-sub reveal">「AIに興味はあるけど何から始めれば？」そのひと言で大丈夫です。</p>
     <div class="cta-form-wrap reveal">
       <div class="form-success" id="form-success"><div class="s-icon">✓</div><h4>送信完了</h4><p>2営業日以内にご返信いたします。</p></div>
-      <form id="contact-form" action="https://formspree.io/f/xqeoawap" method="POST" novalidate>
+      <form id="contact-form" action="https://formspree.io/f/xqeoawap" method="POST">
         <div class="form-row">
-          <div class="form-group"><label class="form-label" for="name">Name *</label><input class="form-input" type="text" id="name" name="name" placeholder="山西 伸典" required></div>
-          <div class="form-group"><label class="form-label" for="company">Company</label><input class="form-input" type="text" id="company" name="company" placeholder="山西水産"></div>
+          <div class="form-group"><label class="form-label" for="name">お名前（必須）</label><input class="form-input" type="text" id="name" name="name" placeholder="山西 伸典" required></div>
+          <div class="form-group"><label class="form-label" for="company">会社・団体名</label><input class="form-input" type="text" id="company" name="company" placeholder="山西水産"></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label class="form-label" for="email">Email *</label><input class="form-input" type="email" id="email" name="email" placeholder="example@gmail.com" required></div>
-          <div class="form-group"><label class="form-label" for="service">Service</label>
+          <div class="form-group"><label class="form-label" for="email">メールアドレス（必須）</label><input class="form-input" type="email" id="email" name="email" placeholder="example@gmail.com" required></div>
+          <div class="form-group"><label class="form-label" for="service">ご相談内容</label>
             <select class="form-select form-input" id="service" name="service">
               <option value="">選択してください</option>
               <option>SPOT 診断（5万円〜）</option>
               <option>MONTHLY 月次顧問（10万円〜）</option>
               <option>PACKAGE 完全自動化（30万円〜）</option>
-              <option>まだわからない</option>
+              <option>AI導入・業務改善の相談</option><option>法人研修・講師依頼</option><option>動画・Web制作の相談</option><option>まだわからない</option>
             </select>
           </div>
         </div>
-        <div class="form-row"><div class="form-group full"><label class="form-label" for="message">Message *</label><textarea class="form-textarea" id="message" name="message" placeholder="現在の課題や、お聞きしたいことを自由にご記入ください。" required></textarea></div></div>
-        <button type="submit" class="form-submit" id="submit-btn">Send Message</button>
+        <div class="form-row"><div class="form-group full"><label class="form-label" for="message">メッセージ（必須）</label><textarea class="form-textarea" id="message" name="message" placeholder="現在の課題や、お聞きしたいことを自由にご記入ください。" required></textarea></div></div>
+        <button type="submit" class="form-submit" id="submit-btn">相談内容を送信する</button><p id="ui-contact-status" class="ui-inline-status" role="status" aria-live="polite" hidden></p>
         <p class="form-note">通常2営業日以内にご返信 · yamanishishinsuke19840623@gmail.com · TEL: 070-5483-0623</p>
       </form>
     </div>
@@ -2576,20 +2571,11 @@ const ro = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => ro.observe(el));
 
 // Form
-const form = document.getElementById('contact-form');
-const success = document.getElementById('form-success');
+const form=document.getElementById('contact-form'),success=document.getElementById('form-success');
 if(form){
-  form.addEventListener('submit', async(e) => {
-    e.preventDefault();
-    const btn = document.getElementById('submit-btn');
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
-    try{
-      const res = await fetch(form.action, {method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-      if(res.ok){ form.style.display='none'; success.style.display='block'; }
-      else{ btn.textContent='Failed. Please email directly.'; btn.disabled=false; }
-    }catch{ btn.textContent='Failed. Please email directly.'; btn.disabled=false; }
-  });
+form.addEventListener('submit',async(e)=>{e.preventDefault();if(!form.reportValidity())return;const btn=document.getElementById('submit-btn'),status=document.getElementById('ui-contact-status');if(btn.disabled)return;btn.disabled=true;btn.textContent='送信中…';form.setAttribute('aria-busy','true');status.hidden=false;status.dataset.error='false';status.textContent='送信しています。しばらくお待ちください。';
+try{const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!res.ok)throw Error('送信エラー');form.style.display='none';success.style.display='block';success.setAttribute('role','status');success.setAttribute('tabindex','-1');success.focus({preventScroll:true});window.portalToast?.('お問い合わせを送信しました。');}
+catch(e){status.dataset.error='true';status.textContent='送信できませんでした。入力内容は保持されています。再度送信するか、メール・電話でお問い合わせください。';btn.textContent='もう一度送信する';btn.disabled=false;}finally{form.removeAttribute('aria-busy')}});
 }
 </script>
 
@@ -2708,7 +2694,8 @@ if(ham){ ham.addEventListener('click', () => {
   function update(){
     const checked = document.querySelectorAll('.check-item.checked').length;
     const pct = (checked / total) * 100;
-    if(progressFill) progressFill.style.width = pct + '%';
+    if(progressFill){progressFill.style.width=pct+'%';progressFill.parentElement.setAttribute('aria-valuenow',String(checked));}
+    items.forEach(item=>item.setAttribute('aria-checked',String(item.classList.contains('checked'))));
     if(badge) badge.textContent = checked + ' / ' + total + ' チェック';
 
     const cfg = levels.find(l => checked >= l.min && checked <= l.max) || levels[levels.length-1];
@@ -2723,12 +2710,7 @@ if(ham){ ham.addEventListener('click', () => {
     }
   }
 
-  items.forEach(item => {
-    item.addEventListener('click', () => {
-      item.classList.toggle('checked');
-      update();
-    });
-  });
+  items.forEach(item => {item.setAttribute('role','checkbox');item.setAttribute('tabindex','0');item.setAttribute('aria-checked','false');item.addEventListener('click',()=>{item.classList.toggle('checked');update()});item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();item.click()}});});
 
   update();
 })();
@@ -2746,25 +2728,8 @@ if(ham){ ham.addEventListener('click', () => {
   });
 })();
 
-// ── BFA FILTER ────────────────────────────────────────────────────
-(function(){
-  const tabs = document.querySelectorAll('.bfa-tab');
-  const cards = document.querySelectorAll('.bfa-card[data-cat]');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      const f = tab.dataset.filter;
-      cards.forEach(c => {
-        if(f === 'all' || c.dataset.cat === f){
-          c.removeAttribute('hidden');
-        } else {
-          c.setAttribute('hidden','');
-        }
-      });
-    });
-  });
-})();
+// ── BFA FILTER ──────────────────────────────────────────────────
+(function(){const tabs=Array.from(document.querySelectorAll('#results .bfa-tab')),cards=Array.from(document.querySelectorAll('#results .bfa-card[data-cat]')),out=document.getElementById('ui-results-count');function filter(key){let n=0;tabs.forEach(t=>{const selected=t.dataset.filter===key;t.classList.toggle('active',selected);t.setAttribute('aria-pressed',String(selected))});cards.forEach(c=>{const visible=key==='all'||c.dataset.cat===key;c.hidden=!visible;if(visible)n++});out.textContent=n+'件の導入実績';}tabs.forEach(t=>t.addEventListener('click',()=>filter(t.dataset.filter)));filter('all');})();
 
 // ── DONUT CHART ───────────────────────────────────────────────────
 const donutObs = new IntersectionObserver((entries) => {
@@ -3230,5 +3195,135 @@ body{cursor:auto!important}
 @media(max-width:768px){.hero h1{font-size:clamp(1.8rem,8.6vw,2.5rem);line-height:1.25;letter-spacing:-.4px}}
 @media(max-width:360px){.hero h1{font-size:clamp(1.5rem,8vw,2rem)}}
 </style>
+<style id="portal-ui-components">
+:root{--ui-ink:var(--accent);--ui-surface:#fff;--ui-muted:#5d626c;--ui-edge:#d7dae1;--ui-accent:var(--accent)}
+[hidden]{display:none!important}
+.ui-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.ui-button,.ui-small-button{appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 15px;border-radius:8px;border:1px solid var(--ui-edge);background:var(--ui-surface);color:var(--ui-accent);font-weight:700;font-size:.9rem;line-height:1.45;text-decoration:none;cursor:pointer;text-align:center}
+.ui-button:hover,.ui-small-button:hover{border-color:var(--ui-accent);background:#f4f6f9}
+.ui-button:focus-visible,.ui-small-button:focus-visible,.ui-dialog button:focus-visible,.ui-filter button:focus-visible,.ui-faq-search input:focus-visible{outline:3px solid #dca72e;outline-offset:3px}
+.ui-tag{display:inline-flex;width:max-content;max-width:100%;border:1px solid var(--ui-edge);border-radius:50px;padding:4px 11px;font-size:.81rem;font-weight:700;line-height:1.5;color:var(--ui-accent);background:#f7f8fa}
+.ui-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0;margin:0 0 14px}
+.ui-filter button{appearance:none;border:1px solid var(--ui-edge);background:white;color:var(--ui-ink);font:inherit;font-weight:700;font-size:.9rem;min-height:44px;border-radius:8px;padding:9px 14px;cursor:pointer;line-height:1.45}
+.ui-filter button[aria-pressed="true"]{background:var(--ui-accent);color:white;border-color:var(--ui-accent)}
+.ui-count{font-size:.9rem;line-height:1.6;color:var(--ui-muted);margin:0 0 18px}
+.ui-faq-search{max-width:760px;margin:0 auto 18px}
+.ui-faq-search label{display:block;font-size:.95rem;font-weight:700;margin:0 0 8px}
+.ui-faq-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ui-faq-search input{flex:1;min-width:150px;min-height:46px;padding:10px 14px;border:1px solid var(--ui-edge);border-radius:8px;background:#fff;color:#1a1a2e;font:inherit;font-size:1rem}
+.ui-faq-search .ui-count{margin:8px 0 0}
+.ui-faq-empty{border:1px solid var(--ui-edge);border-radius:8px;padding:16px;background:#fff;color:#3f4754}
+.ui-dialog{border:0;border-radius:18px;padding:0;background:#fff;color:#202330;box-shadow:0 24px 90px #0005;max-height:calc(100dvh - 32px);max-width:calc(100vw - 28px);width:min(520px,calc(100vw - 28px));overflow:auto;margin:auto;overscroll-behavior:contain}
+.ui-dialog::backdrop{background:rgba(8,15,28,.6)}
+.ui-dialog-inner{padding:clamp(18px,4vw,28px)}
+.ui-dialog-head{display:flex;align-items:start;gap:12px;justify-content:space-between;margin-bottom:12px}
+.ui-dialog-head h2{font-size:clamp(1.2rem,4vw,1.55rem);line-height:1.45;letter-spacing:normal;color:var(--ui-accent);margin:0;min-width:0}
+.ui-dialog-close{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border:1px solid var(--ui-edge);border-radius:8px;background:white;color:#232735;font:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
+.ui-dialog p{font-size:.95rem;line-height:1.7;color:#515967;margin:0 0 16px}
+.ui-sheet-options{display:grid;gap:9px}
+.ui-sheet-option{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:5px;color:var(--ui-accent);text-align:left;padding:13px 16px;border:1px solid var(--ui-edge);background:#fff;border-radius:9px;font:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+.ui-sheet-option:hover{border-color:var(--ui-accent);background:#f6f8fb}
+.ui-sheet-option small{font-size:.85rem;color:#555d69;font-weight:400;line-height:1.55}
+.ui-photo-dialog{width:min(760px,calc(100vw - 28px))}
+.ui-photo-dialog img{width:100%;height:auto;max-height:70dvh;object-fit:contain;display:block;border-radius:8px;background:#f5f6f8}
+.ui-photo-dialog .ui-dialog-inner{padding:16px}
+.ui-toast{position:fixed;z-index:10000;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);background:var(--ui-accent);color:#fff;padding:13px 14px;border-radius:10px;box-shadow:0 6px 24px #0003;display:flex;align-items:center;gap:14px;font-size:.9rem;line-height:1.5}
+.ui-toast button{background:transparent;color:white;border:1px solid #fff8;border-radius:6px;min-width:38px;min-height:38px;cursor:pointer;font:inherit}
+.ui-toast-message{overflow-wrap:anywhere}
+.ui-inline-status{font-size:.92rem;line-height:1.6;margin:8px 0;overflow-wrap:anywhere}
+.ui-inline-status[data-error="true"]{color:#ffdbdb;background:rgba(95,6,12,.55);border:1px solid #ffcbcb;padding:12px;border-radius:8px}
+.ui-inline-status[data-error="false"]{color:inherit}
+.ui-nav-backdrop{position:fixed;inset:0;background:#10172788;border:0;cursor:pointer}
+.ui-faq-item summary{cursor:pointer;list-style:none}
+.ui-faq-item summary::-webkit-details-marker{display:none}
+.ui-faq-item[open] .faq-icon{transform:rotate(45deg)}
+.ui-faq-item .faq-a{max-height:none;overflow:visible}
+.ui-faq-item:not([open]) .faq-a{display:none}
+@media(max-width:640px){.ui-filter{gap:6px}.ui-filter button{padding:9px 12px}.ui-tools .ui-button{flex:1;min-width:120px}.ui-dialog.ui-bottom-sheet{margin:auto auto 0;max-width:100%;width:100%;max-height:88dvh;border-radius:18px 18px 0 0}.ui-bottom-sheet .ui-dialog-inner{padding-bottom:max(20px,env(safe-area-inset-bottom))}.ui-bottom-sheet .ui-dialog-head{padding-top:7px}.ui-bottom-sheet .ui-dialog-head:before{content:"";position:absolute;top:7px;left:calc(50% - 19px);width:38px;height:4px;background:#c6ccd6;border-radius:4px}.ui-toast{bottom:max(14px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.ui-dialog,.ui-toast,.ui-filter button{transition:none!important;animation:none!important}}
+</style>
+<style id="portal-ui-studio">
+:root{--ui-accent:#1a3a8f;--ui-ink:#1a1a2e;--ui-edge:#dce2ef;--ui-muted:#4c586b}
+.hd-nav a[aria-current="location"],.mob-nav a[aria-current="location"]{color:#1a3a8f;font-weight:800;text-decoration:underline;text-underline-offset:5px}
+.ui-nav-backdrop{z-index:570}
+#results .ui-results-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+#results .bfa-card{min-width:0;max-width:100%;margin:0;white-space:normal;border-radius:10px;box-shadow:0 3px 14px rgba(26,58,143,.05)}
+#results .bfa-card .bfa-task{overflow-wrap:anywhere;font-size:.93rem}
+#results .bfa-filter{gap:8px}#results .bfa-tab{letter-spacing:0;text-transform:none}
+#results .bfa-tab[aria-pressed="true"]{background:#1a3a8f;color:#fff;border-color:#1a3a8f}
+#faq .ui-faq-search{margin-left:0}
+.check-item:focus-visible{outline:3px solid #ca8a04;outline-offset:3px}
+#contact .form-label{text-transform:none;font-size:.9rem;letter-spacing:0}
+#contact #submit-btn{text-transform:none;letter-spacing:0;font-size:1rem}
+#contact .ui-inline-status{color:#fff}
+#contact [aria-busy="true"] #submit-btn{opacity:.65;cursor:wait}
+.lecture-detail>.ui-button{vertical-align:middle;margin:6px 0}
+@media(max-width:1280px){.mob-nav.open{left:auto;right:0;top:66px;bottom:0;width:min(87vw,400px);max-height:calc(100dvh - 66px);box-shadow:-8px 0 24px #10172730}}
+@media(max-width:950px){#results .ui-results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#results .ui-results-grid{grid-template-columns:1fr}#results .bfa-card{padding:20px 16px}.lecture-detail>.ui-button{margin-left:0!important}}
+</style>
+<button type="button" class="ui-nav-backdrop" id="ui-nav-backdrop" tabindex="-1" aria-label="メニューを閉じる" hidden></button>
+<dialog class="ui-dialog ui-bottom-sheet" id="ui-contact-sheet" aria-labelledby="ui-contact-title"><div class="ui-dialog-inner"><div class="ui-dialog-head"><h2 id="ui-contact-title">どんなご相談ですか？</h2><button type="button" class="ui-dialog-close" data-ui-close aria-label="閉じる">×</button></div><p>ご相談内容を選ぶと、お問い合わせフォームに移動します。</p><div class="ui-sheet-options"><button type="button" class="ui-sheet-option" data-ui-choice="AI導入・業務改善の相談">AI導入・業務改善<small>現在の業務の効率化や、AIの導入について</small></button><button type="button" class="ui-sheet-option" data-ui-choice="法人研修・講師依頼">法人研修・講師依頼<small>社員研修、講演、実践型ワークショップ</small></button><button type="button" class="ui-sheet-option" data-ui-choice="動画・Web制作の相談">動画・Web制作<small>制作や情報発信について</small></button><button type="button" class="ui-sheet-option" data-ui-choice="まだわからない">まだ内容が決まっていない<small>まずは現状や、やりたいことを相談</small></button></div></div></dialog>
+<dialog class="ui-dialog ui-photo-dialog" id="ui-photo-dialog" aria-labelledby="ui-photo-title"><div class="ui-dialog-inner"><div class="ui-dialog-head"><h2 id="ui-photo-title">講師・登壇実績の写真</h2><button type="button" class="ui-dialog-close" data-ui-close aria-label="閉じる">×</button></div><img id="ui-photo-image" alt="講師・登壇実績の写真"></div></dialog>
+<div class="ui-toast" id="ui-toast" hidden><span class="ui-toast-message" id="ui-toast-text" role="status" aria-live="polite"></span><button type="button" data-ui-toast-close aria-label="通知を閉じる">×</button></div>
+<script id="portal-ui-script">
+(function(){
+'use strict';
+const root=document, $=(s,r=root)=>r.querySelector(s), $$=(s,r=root)=>Array.from(r.querySelectorAll(s));
+let toastTimer;
+function toast(message){const box=$('#ui-toast'),txt=$('#ui-toast-text');if(!box||!txt)return;clearTimeout(toastTimer);box.hidden=false;txt.textContent=message;toastTimer=setTimeout(()=>{box.hidden=true;txt.textContent=''},5000)}
+window.portalToast=toast;
+$('[data-ui-toast-close]')?.addEventListener('click',()=>{clearTimeout(toastTimer);$('#ui-toast').hidden=true;$('#ui-toast-text').textContent=''});
+// Dialogs are native so Escape, focus containment and semantics work without custom traps.
+let lastDialogTrigger=null;
+function openDialog(d, trigger){if(!d)return false;lastDialogTrigger=trigger;if(typeof d.showModal!=='function')return false;if(!d.open)d.showModal();return true}
+$$('.ui-dialog').forEach(d=>{
+ d.querySelector('[data-ui-close]')?.addEventListener('click',()=>d.close());
+ d.addEventListener('click',e=>{if(e.target===d){const rect=d.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)d.close()}});
+ d.addEventListener('close',()=>{if(lastDialogTrigger?.isConnected)lastDialogTrigger.focus({preventScroll:true});lastDialogTrigger=null});
+});
+$$('[data-ui-contact]').forEach(a=>a.addEventListener('click',e=>{if(openDialog($('#ui-contact-sheet'),a))e.preventDefault()}));
+$$('[data-ui-choice]').forEach(b=>b.addEventListener('click',()=>{
+ const d=$('#ui-contact-sheet'),f=$('#contact-form'),sel=$('#inquiry-type')||$('#service');
+ if(sel){const value=b.dataset.uiChoice;const opt=Array.from(sel.options).find(x=>x.value===value);if(opt)sel.value=value;}
+ lastDialogTrigger=null;d?.close();
+ if(f){location.hash='contact';f.querySelector('input')?.focus({preventScroll:true})}
+}));
+$$('[data-ui-photo]').forEach(b=>b.addEventListener('click',()=>{
+ const img=b.closest('.lecture-feature')?.querySelector('img'),target=$('#ui-photo-image');if(!img||!target)return;
+ target.src=img.currentSrc||img.src;target.alt=img.alt||'講師・登壇実績の写真';openDialog($('#ui-photo-dialog'),b);
+}));
+$$('[data-ui-copy]').forEach(b=>b.addEventListener('click',async()=>{
+ const u=new URL(location.href);u.hash=b.dataset.uiCopy||'';
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(u.href)}else{const t=document.createElement('textarea');t.value=u.href;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy')};toast('リンクをコピーしました')}
+ catch(e){toast('コピーできませんでした。ブラウザの共有機能をご利用ください。')}
+}));
+// Filter and collapse FAQ answers without losing any text.
+const faq=$('#faq'), input=$('#ui-faq-query');
+if(faq&&input){
+ const items=$$('.faq-list .faq-item',faq), count=$('#ui-faq-count'),empty=$('#ui-faq-empty');
+ const norm=s=>s.normalize('NFKC').toLowerCase().trim();
+ function search(){const q=norm(input.value);let n=0;items.forEach(el=>{const match=!q||norm(el.textContent).includes(q);el.hidden=!match;if(match)n++;else if(el.tagName==='DETAILS')el.open=false});count.textContent=n+'件の質問';empty.hidden=n!==0}
+ input.addEventListener('input',search);$('[data-ui-faq-clear]').addEventListener('click',()=>{input.value='';search();input.focus()});$('[data-ui-faq-collapse]').addEventListener('click',()=>items.forEach(x=>{if(x.tagName==='DETAILS')x.open=false}));search();
+}
+// Mobile drawer uses existing page navigation as its content.
+const toggle=$('#portal-menu-toggle')||$('#hd-ham'), nav=$('#portal-nav-links')||$('#mob-nav'), scrim=$('#ui-nav-backdrop');
+if(toggle&&nav&&scrim){
+ const mq=matchMedia(toggle.id==='portal-menu-toggle'?'(max-width:900px)':'(max-width:1280px)');
+ const sync=()=>{const open=mq.matches&&toggle.getAttribute('aria-expanded')==='true';scrim.hidden=!open;document.body.classList.toggle('ui-drawer-open',open);if(open)nav.querySelector('a')?.focus({preventScroll:true})};
+ new MutationObserver(sync).observe(toggle,{attributes:true,attributeFilter:['aria-expanded']});
+ mq.addEventListener('change',sync);scrim.addEventListener('click',()=>{toggle.click();toggle.focus()});
+ document.addEventListener('keydown',e=>{
+   if(e.key!=='Tab'||scrim.hidden)return;const f=[toggle,...$$('a[href]',nav)];let i=f.indexOf(document.activeElement);if(e.shiftKey&&i===0){e.preventDefault();f.at(-1)?.focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0]?.focus()}
+ });sync();
+}
+// Highlight the currently viewed anchor in existing navigation.
+const links=$$('#main-nav .nav-links a[href^="#"],.hd-nav a[href^="#"],.mob-nav a[href^="#"]');
+const sections=[...new Set(links.map(a=>a.getAttribute('href')))].map(h=>({h,el:document.getElementById(h.slice(1))})).filter(x=>x.el);
+let queued=false;
+function current(){queued=false;const top=100;const sorted=sections.filter(x=>x.el.getBoundingClientRect().top<=top).sort((a,b)=>b.el.getBoundingClientRect().top-a.el.getBoundingClientRect().top);const h=sorted[0]?.h;links.forEach(a=>{if(a.getAttribute('href')===h)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(current)}},{passive:true});current();
+})();
+</script>
 </body>
 </html>
